@@ -32,7 +32,7 @@
   .shot img { display:block; width:100%; height:auto; }
   section { padding:64px 0 8px; }
   h2 { font-size:30px; margin:0 0 26px; text-align:center; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; }
   .card h3 { margin:0 0 6px; font-size:17px; }
   .card p { margin:0; color:var(--muted); font-size:15px; }
@@ -46,6 +46,15 @@
   details { color:var(--muted); font-size:14px; }
   summary { cursor:pointer; color:var(--text); }
   code { background:#111; border:1px solid var(--line); padding:2px 6px; border-radius:5px; font-size:13px; word-break:break-all; }
+  .ver { display:inline-block; background:rgba(229,72,77,.15); color:#ff8a8d; border:1px solid rgba(229,72,77,.35);
+         padding:2px 10px; border-radius:99px; font-weight:600; margin-right:10px; }
+  .ver.big { font-size:14px; margin:0 0 10px; }
+  .rel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin-bottom:12px; }
+  .rel h3 { margin:0 0 4px; font-size:18px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .rel h3 .tag { font-size:12px; font-weight:600; background:#3b82f6; color:#fff; padding:1px 8px; border-radius:99px; }
+  .rel time { color:var(--muted); font-size:13px; }
+  .rel p { margin:8px 0 0; color:#cfcfd6; font-size:15px; white-space:pre-line; }
+  #whats-new .more { text-align:center; font-size:14px; color:var(--muted); }
   footer { color:var(--muted); font-size:14px; text-align:center; padding:64px 0 40px; }
   #rec { display:none; }
 </style>
@@ -55,7 +64,7 @@
   <header>
     <img src="logo.png" alt="">
     <b>LitePDF</b><span style="color:var(--muted);font-size:14px;margin-left:4px">by Concore Technologies</span>
-    <nav><a href="#features">Features</a><a href="#download">Download</a><a href="https://github.com/razzuSharma/litepdf-releases/releases">All versions</a></nav>
+    <nav><a href="#features">Features</a><a href="#download">Download</a><a href="#whats-new">What's new</a><a href="https://github.com/razzuSharma/litepdf-releases/releases">All versions</a></nav>
   </header>
 
   <div class="hero">
@@ -67,7 +76,7 @@
       <span>Download</span>
     </a>
     <a id="all" class="btn ghost" href="#download">See downloads</a>
-    <div class="small">Windows, macOS and Linux. Updates itself automatically.</div>
+    <div class="small"><span class="ver" hidden></span>Windows, macOS and Linux. Updates itself automatically.</div>
     <div class="shot"><img src="screenshot.png" alt="LitePDF showing a PDF in two-page view with page thumbnails" width="1280" height="760"></div>
   </div>
 
@@ -82,12 +91,14 @@
       <div class="card"><div class="ic">🌙</div><h3>Dark mode</h3><p>Easy on the eyes for late-night reading.</p></div>
       <div class="card"><div class="ic">📖</div><h3>Two-page view</h3><p>Read side by side like a book, or go full screen with F11.</p></div>
       <div class="card"><div class="ic">🔁</div><h3>Remembers your place</h3><p>Reopens files on the page you left, with recent files one click away.</p></div>
+      <div class="card"><div class="ic">✂️</div><h3>Organize, merge, split</h3><p>See every page, drag to reorder, rotate, rename, and save as one PDF or many.</p></div>
       <div class="card"><div class="ic">🖨️</div><h3>Print and rotate</h3><p>Print with Ctrl+P and turn sideways pages the right way up.</p></div>
     </div>
   </section>
 
   <section id="download">
     <h2>Download LitePDF</h2>
+    <p style="text-align:center;margin:-14px 0 22px"><span class="ver big" hidden></span></p>
     <div class="dl">
       <div class="card" id="win">
         <h3>Windows</h3>
@@ -116,6 +127,12 @@
     </div>
   </section>
 
+  <section id="whats-new">
+    <h2>What's new</h2>
+    <div id="releases"><p class="small" style="text-align:center">Loading the latest versions…</p></div>
+    <p class="more"><a href="https://github.com/razzuSharma/litepdf-releases/releases">See every version</a></p>
+  </section>
+
   <footer>LitePDF is free. Powered by <b style="color:#ececef">Concore Technologies</b>.<br>Built with Tauri and PDF.js. <a href="https://github.com/razzuSharma/litepdf-releases/releases">Release notes</a></footer>
 </div>
 <script>
@@ -126,6 +143,30 @@
     rec.href = a.href; rec.querySelector("span").textContent = a.textContent.replace("AppImage", "Download for Linux");
     rec.style.display = "inline-flex"; document.getElementById("all").style.marginLeft = "10px";
   }
+
+  // Latest versions, read live from GitHub, so this page always matches what the app updates to.
+  fetch("https://api.github.com/repos/razzuSharma/litepdf-releases/releases?per_page=5")
+    .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+    .then(function (list) {
+      list = list.filter(function (r) { return !r.draft && !r.prerelease; });
+      if (!list.length) throw "none";
+      var latest = list[0], v = latest.tag_name.replace(/^v/, "");
+      document.querySelectorAll(".ver").forEach(function (el) { el.textContent = "Version " + v; el.hidden = false; });
+      document.querySelectorAll("#download .btn").forEach(function (b) { b.title = "LitePDF " + v; });
+      var box = document.getElementById("releases"); box.innerHTML = "";
+      list.forEach(function (r, i) {
+        var d = new Date(r.published_at);
+        var el = document.createElement("div"); el.className = "rel";
+        var h = document.createElement("h3"); h.textContent = "Version " + r.tag_name.replace(/^v/, "");
+        if (i === 0) { var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "Latest"; h.appendChild(tg); }
+        var tm = document.createElement("time"); tm.textContent = d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+        var p = document.createElement("p"); p.textContent = (r.body || "").trim() || "Bug fixes and improvements.";
+        el.appendChild(h); el.appendChild(tm); el.appendChild(p); box.appendChild(el);
+      });
+    })
+    .catch(function () {
+      document.getElementById("releases").innerHTML = '<p class="small" style="text-align:center">See the release notes on <a href="https://github.com/razzuSharma/litepdf-releases/releases">GitHub</a>.</p>';
+    });
 </script>
 </body>
 </html>
