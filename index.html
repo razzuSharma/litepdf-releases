@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LitePDF: a light, fast PDF viewer</title>
-<meta name="description" content="LitePDF is a small, fast, free PDF viewer for Windows, macOS and Linux. Tabs, search, highlights, notes and dark mode.">
+<meta name="description" content="LitePDF is a small, fast, free PDF app for Windows, macOS, Linux and Android. Tabs, search, highlights, notes and dark mode.">
 <link rel="icon" href="logo.png">
 <style>
   :root { --bg:#1b1b1d; --panel:#242427; --line:#34343a; --text:#ececef; --muted:#a3a3ad; --red:#e5484d; --blue:#3b82f6; }
@@ -60,18 +60,28 @@
   #whats-new .more { text-align:center; font-size:14px; color:var(--muted); }
   footer { color:var(--muted); font-size:14px; text-align:center; padding:64px 0 40px; }
   #rec { display:none; }
+  .new { display:inline-flex; align-items:center; gap:8px; background:rgba(61,220,132,.12); color:#7ee2a8; border:1px solid rgba(61,220,132,.35);
+         padding:6px 14px; border-radius:99px; font-weight:600; font-size:15px; text-decoration:none; margin-bottom:6px; }
+  .new:hover { background:rgba(61,220,132,.2); }
+  .android { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:36px; align-items:center; }
+  .android img { width:100%; height:auto; display:block; }
+  .android ul { color:var(--muted); padding-left:20px; margin:14px 0 22px; }
+  .android li { margin:4px 0; }
+  @media (max-width:820px) { .android { grid-template-columns:1fr; } }
+  @media (max-width:640px) { header .by { display:none; } header nav { gap:14px; overflow-x:auto; white-space:nowrap; } header nav a:nth-child(n+3) { display:none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <img src="logo.png" alt="">
-    <b>LitePDF</b><span style="color:var(--muted);font-size:14px;margin-left:4px">by Concore Technologies</span>
-    <nav><a href="#tools">Tools</a><a href="#features">Features</a><a href="#download">Download</a><a href="#whats-new">What's new</a><a href="https://github.com/razzuSharma/litepdf-releases/releases">All versions</a></nav>
+    <b>LitePDF</b><span class="by" style="color:var(--muted);font-size:14px;margin-left:4px">by Concore Technologies</span>
+    <nav><a href="#android">Android</a><a href="#tools">Tools</a><a href="#features">Features</a><a href="#download">Download</a><a href="#whats-new">What's new</a><a href="https://github.com/razzuSharma/litepdf-releases/releases">All versions</a></nav>
   </header>
 
   <div class="hero">
     <img class="logo" src="logo.png" alt="LitePDF logo">
+    <div><a class="new" href="#android">📱 New: now on Android too</a></div>
     <h1>Read, merge, split and compress PDFs. One small app.</h1>
     <p>LitePDF is small, fast and free. No sign-in, no ads, no uploads. Read your PDFs, or pick a tool, drag the pages into order and save.</p>
     <a id="rec" class="btn" href="#download">
@@ -79,12 +89,35 @@
       <span>Download</span>
     </a>
     <a id="all" class="btn ghost" href="#download">See downloads</a>
-    <div class="small"><span class="ver" hidden></span>Windows, macOS and Linux. Updates itself automatically.</div>
+    <div class="small"><span class="ver" hidden></span>Windows, macOS, Linux and now Android.</div>
     <div class="shot"><img src="home.png" alt="The LitePDF Home screen with Merge, Split, Compress and Advanced PDF Builder" width="1280" height="760"></div>
   </div>
 
+  <section id="android">
+    <h2>Now on Android too</h2>
+    <div class="android">
+      <div>
+        <p class="lead" style="text-align:left;margin:0">LitePDF for Android puts Merge, Split, Compress and the PDF Builder in your pocket. Hold and drag pages into order, then save straight to Downloads.</p>
+        <ul>
+          <li>Works fully offline. Your files never leave your phone.</li>
+          <li>Open PDFs from WhatsApp, Gmail or Files with <b>Open with LitePDF</b>, or share photos and PDFs to it.</li>
+          <li>Tiny download (under 1 MB). No ads, no sign-in, no watermark.</li>
+        </ul>
+        <a class="btn" id="apk" href="android/LitePDF.apk" download="LitePDF-1.0.0.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+          <span>Download for Android</span>
+        </a>
+        <div class="small">Version 1.0.0 · Android 7 or newer · APK, 0.8 MB</div>
+        <details style="margin-top:14px"><summary>How do I install it?</summary>
+          <p>Tap <b>Download for Android</b> on your phone and open the file when it finishes. If Android says installing from this source isn't allowed, tap <b>Settings</b>, turn on <b>Allow from this source</b>, go back and tap <b>Install</b>. If Play Protect warns you, tap <b>More details</b> and then <b>Install anyway</b>. LitePDF isn't on the Play Store yet, so this page is the official place to get it.</p>
+        </details>
+      </div>
+      <img src="android.png" alt="LitePDF on an Android phone: the Home screen and Merge with page thumbnails" width="836" height="748" loading="lazy">
+    </div>
+  </section>
+
   <section id="tools">
-    <h2>New in 0.5.0: every PDF job in one place</h2>
+    <h2>Every PDF job in one place</h2>
     <p class="lead">A new Home screen and a top bar take you to each tool in one click. Every tool shows your pages as thumbnails: tick them, drag them into order, rotate or remove them, rename the result and save.</p>
     <div class="grid tools">
       <div class="card"><div class="ic">🔗</div><h3>Merge PDFs</h3><p>Join several PDFs into one. Reorder whole files or single pages before you combine them.</p></div>
@@ -129,6 +162,13 @@
           <p>Drag LitePDF into Applications, then right-click it and choose <b>Open</b>, and click <b>Open</b> again. If macOS says it is damaged, open Terminal and run:<br><code>xattr -dr com.apple.quarantine /Applications/LitePDF.app</code></p>
         </details>
       </div>
+      <div class="card" id="droid">
+        <h3>Android</h3>
+        <a class="btn" href="android/LitePDF.apk" download="LitePDF-1.0.0.apk">Download for Android</a>
+        <details><summary>Phone says it can't install apps from here?</summary>
+          <p>Tap <b>Settings</b> on that message, turn on <b>Allow from this source</b>, then go back and tap <b>Install</b>. Needs Android 7 or newer.</p>
+        </details>
+      </div>
       <div class="card" id="linux">
         <h3>Linux</h3>
         <div class="links">
@@ -148,15 +188,16 @@
     <p class="more"><a href="https://github.com/razzuSharma/litepdf-releases/releases">See every version</a></p>
   </section>
 
-  <footer>LitePDF is free. Powered by <b style="color:#ececef">Concore Technologies</b>.<br>Built with Tauri and PDF.js. <a href="https://github.com/razzuSharma/litepdf-releases/releases">Release notes</a></footer>
+  <footer>LitePDF is free. Powered by <b style="color:#ececef">Concore Technologies</b>.<br>Desktop app built with Tauri and PDF.js. <a href="https://github.com/razzuSharma/litepdf-releases/releases">Release notes</a></footer>
 </div>
 <script>
   // Point the big button at the right download for this computer.
-  var ua = navigator.userAgent, os = /Mac/.test(ua) && !/iPhone|iPad/.test(ua) ? "mac" : /Win/.test(ua) ? "win" : /Linux/.test(ua) && !/Android/.test(ua) ? "linux" : null;
+  var ua = navigator.userAgent, os = /Android/.test(ua) ? "droid" : /Mac/.test(ua) && !/iPhone|iPad/.test(ua) ? "mac" : /Win/.test(ua) ? "win" : /Linux/.test(ua) && !/Android/.test(ua) ? "linux" : null;
   if (os) {
     var a = document.querySelector("#" + os + " a.btn"), rec = document.getElementById("rec");
     rec.href = a.href; rec.querySelector("span").textContent = a.textContent.replace("AppImage", "Download for Linux");
-    rec.style.display = "inline-flex"; document.getElementById("all").style.marginLeft = "10px";
+    rec.style.display = "inline-flex";
+    if (os === "droid") document.querySelector(".hero .ver").remove(); document.getElementById("all").style.marginLeft = "10px";
   }
 
   // Latest versions, read live from GitHub, so this page always matches what the app updates to.
@@ -167,7 +208,7 @@
       if (!list.length) throw "none";
       var latest = list[0], v = latest.tag_name.replace(/^v/, "");
       document.querySelectorAll(".ver").forEach(function (el) { el.textContent = "Version " + v; el.hidden = false; });
-      document.querySelectorAll("#download .btn").forEach(function (b) { b.title = "LitePDF " + v; });
+      document.querySelectorAll("#win .btn, #mac .btn, #linux .btn").forEach(function (b) { b.title = "LitePDF " + v; });
       var box = document.getElementById("releases"); box.innerHTML = "";
       list.forEach(function (r, i) {
         var d = new Date(r.published_at);
