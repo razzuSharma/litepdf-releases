@@ -97,22 +97,23 @@
     <h2>Now on Android too</h2>
     <div class="android">
       <div>
-        <p class="lead" style="text-align:left;margin:0">LitePDF for Android puts Merge, Split, Compress and the PDF Builder in your pocket. Hold and drag pages into order, then save straight to Downloads.</p>
+        <p class="lead" style="text-align:left;margin:0">Read PDFs and run Merge, Split, Compress and the PDF Builder right on your phone, in a clean light or dark design. Hold a page to select it, drag to reorder, and save straight to Downloads.</p>
         <ul>
+          <li>A real PDF reader with pinch zoom. Home lists your recent files and reopens them on the page you left.</li>
           <li>Works fully offline. Your files never leave your phone.</li>
           <li>Open PDFs from WhatsApp, Gmail or Files with <b>Open with LitePDF</b>, or share photos and PDFs to it.</li>
           <li>Tiny download (under 1 MB). No ads, no sign-in, no watermark.</li>
         </ul>
-        <a class="btn" id="apk" href="android/LitePDF.apk" download="LitePDF-1.0.0.apk">
+        <a class="btn" id="apk" href="android/LitePDF.apk" download="LitePDF-1.2.0.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
           <span>Download for Android</span>
         </a>
-        <div class="small">Version 1.0.0 · Android 7 or newer · APK, 0.8 MB</div>
+        <div class="small">Version 1.2.0 · Android 7 or newer · APK, 0.8 MB · <a href="https://github.com/razzuSharma/litepdf-releases/releases/tag/android-v1.2.0">release notes</a></div>
         <details style="margin-top:14px"><summary>How do I install it?</summary>
           <p>Tap <b>Download for Android</b> on your phone and open the file when it finishes. If Android says installing from this source isn't allowed, tap <b>Settings</b>, turn on <b>Allow from this source</b>, go back and tap <b>Install</b>. If Play Protect warns you, tap <b>More details</b> and then <b>Install anyway</b>. LitePDF isn't on the Play Store yet, so this page is the official place to get it.</p>
         </details>
       </div>
-      <img src="android.png" alt="LitePDF on an Android phone: the Home screen and Merge with page thumbnails" width="836" height="748" loading="lazy">
+      <img src="android.png" alt="LitePDF on an Android phone: selecting pages in Merge, and reading a PDF" width="836" height="748" loading="lazy">
     </div>
   </section>
 
@@ -164,7 +165,7 @@
       </div>
       <div class="card" id="droid">
         <h3>Android</h3>
-        <a class="btn" href="android/LitePDF.apk" download="LitePDF-1.0.0.apk">Download for Android</a>
+        <a class="btn" href="android/LitePDF.apk" download="LitePDF-1.2.0.apk">Download for Android</a>
         <details><summary>Phone says it can't install apps from here?</summary>
           <p>Tap <b>Settings</b> on that message, turn on <b>Allow from this source</b>, then go back and tap <b>Install</b>. Needs Android 7 or newer.</p>
         </details>
@@ -201,10 +202,10 @@
   }
 
   // Latest versions, read live from GitHub, so this page always matches what the app updates to.
-  fetch("https://api.github.com/repos/razzuSharma/litepdf-releases/releases?per_page=5")
+  fetch("https://api.github.com/repos/razzuSharma/litepdf-releases/releases?per_page=10")
     .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
     .then(function (list) {
-      list = list.filter(function (r) { return !r.draft && !r.prerelease; });
+      list = list.filter(function (r) { return !r.draft && !r.prerelease && !/^android-/.test(r.tag_name); });
       if (!list.length) throw "none";
       var latest = list[0], v = latest.tag_name.replace(/^v/, "");
       document.querySelectorAll(".ver").forEach(function (el) { el.textContent = "Version " + v; el.hidden = false; });
