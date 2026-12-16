@@ -58,6 +58,28 @@
   .rel time { color:var(--muted); font-size:13px; }
   .rel p { margin:8px 0 0; color:#cfcfd6; font-size:15px; white-space:pre-line; }
   #whats-new .more { text-align:center; font-size:14px; color:var(--muted); }
+  #whats-new .lead { max-width:640px; margin:0 auto 22px; }
+  .tl-f { display:flex; justify-content:center; gap:8px; margin:0 0 26px; }
+  .tl-f button { font:inherit; font-size:14px; color:var(--muted); background:var(--panel); border:1px solid var(--line); border-radius:99px; padding:6px 16px; cursor:pointer; }
+  .tl-f button.on { color:var(--text); border-color:#5a5a63; background:#2e2e33; }
+  .tl { list-style:none; margin:0 auto; padding:0 0 0 30px; max-width:760px; position:relative; }
+  .tl:before { content:""; position:absolute; left:9px; top:8px; bottom:8px; width:2px; background:var(--line); border-radius:2px; }
+  .tl-i { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:12px; }
+  .tl-dot { position:absolute; left:-27px; top:22px; width:12px; height:12px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px var(--bg); }
+  .tl-i.pf-android .tl-dot { background:#3ddc84; }
+  .tl-h { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; color:var(--muted); }
+  .tl-pf { font-weight:600; letter-spacing:.04em; text-transform:uppercase; font-size:11.5px; color:#8ab4ff; }
+  .tl-i.pf-android .tl-pf { color:#3ddc84; }
+  .tl-v { color:var(--text); font-weight:600; font-size:15px; text-decoration:none; }
+  .tl-v:hover { text-decoration:underline; }
+  .tl-new { font-size:11.5px; font-weight:600; background:#3b82f6; color:#fff; padding:1px 8px; border-radius:99px; }
+  .tl-i.pf-android .tl-new { background:#1f9d55; }
+  .tl-h time { margin-left:auto; }
+  .tl-i h3 { margin:6px 0 6px; font-size:18px; }
+  .tl-i ul { margin:0; padding-left:18px; color:#cfcfd6; font-size:15px; }
+  .tl-i ul li { margin:3px 0; }
+  .tl-i[hidden] { display:none; }
+  @media (max-width:560px) { .tl { padding-left:24px; } .tl:before { left:6px; } .tl-dot { left:-24px; } .tl-h time { margin-left:0; width:100%; } }
   footer { color:var(--muted); font-size:14px; text-align:center; padding:64px 0 40px; }
   #rec { display:none; }
   .new { display:inline-flex; align-items:center; gap:8px; background:rgba(61,220,132,.12); color:#7ee2a8; border:1px solid rgba(61,220,132,.35);
@@ -186,8 +208,71 @@
 
   <section id="whats-new">
     <h2>What's new</h2>
-    <div id="releases"><p class="small" style="text-align:center">Loading the latest versions…</p></div>
-    <p class="more"><a href="https://github.com/razzuSharma/litepdf-releases/releases">See every version</a></p>
+    <p class="lead">Every LitePDF release since day one. It started as a simple PDF reader for Windows on 3 December 2026 and grew into a full PDF toolkit for desktop and Android.</p>
+    <div class="tl-f" role="tablist" aria-label="Show releases for"><button class="on" data-f="all">All</button><button data-f="desktop">Desktop</button><button data-f="android">Android</button></div>
+    <ol class="tl">
+      <li class="tl-i pf-android" data-p="android">
+        <span class="tl-dot"></span>
+        <div class="tl-h"><span class="tl-pf">Android</span><a class="tl-v" href="https://github.com/razzuSharma/litepdf-releases/releases/tag/android-v1.3.1">1.3.1</a><span class="tl-new">Latest</span><time datetime="2026-12-16">16 Dec 2026</time></div>
+        <h3>Edit, sign and stamp on your phone</h3>
+        <ul><li>Edit &amp; sign: retype any line of text, add your own text, and sign with your finger or a photo of your signature (saved for reuse)</li><li>Stamps: Approved, Paid, Received, Rejected and more, custom stamps, a seal from a photo, today&#x27;s date and white-out. Remove existing stamps too</li><li>Photos to PDF: pick photos from your gallery and save them as one PDF</li><li>Fixed: PDFs from WhatsApp open straight in the reader, even when LitePDF was closed</li></ul>
+      </li>
+      <li class="tl-i pf-android" data-p="android">
+        <span class="tl-dot"></span>
+        <div class="tl-h"><span class="tl-pf">Android</span><a class="tl-v" href="https://github.com/razzuSharma/litepdf-releases/releases/tag/android-v1.2.1">1.2.1</a><time datetime="2026-12-11">11 Dec 2026</time></div>
+        <h3>Smoother drag and faster tools</h3>
+        <ul><li>Pages slide into place while you hold and drag in Merge, Split and Build</li><li>Reorder whole files in Merge and Build</li><li>No more spinners flashing over pages, and pages on screen load first</li><li>Faster size estimates in Compress, and it never saves a file bigger than the original</li></ul>
+      </li>
+      <li class="tl-i pf-android" data-p="android">
+        <span class="tl-dot"></span>
+        <div class="tl-h"><span class="tl-pf">Android</span><a class="tl-v" href="https://github.com/razzuSharma/litepdf-releases/releases/tag/android-v1.2.0">1.2.0</a><time datetime="2026-12-11">11 Dec 2026</time></div>
+        <h3>New design, PDF reader and Recent files</h3>
+        <ul><li>Clean new &quot;Studio&quot; design with light and dark themes</li><li>A real PDF reader: scroll, pinch or double-tap to zoom, and reopen on the page you left</li><li>Home lists your recent PDFs</li><li>Hold a page to select it, drag to reorder, and undo any change</li></ul>
+      </li>
+      <li class="tl-i pf-android" data-p="android">
+        <span class="tl-dot"></span>
+        <div class="tl-h"><span class="tl-pf">Android</span><a class="tl-v" href="https://github.com/razzuSharma/litepdf-releases/releases/tag/android-v1.0.0">1.0.0</a><time datetime="2026-12-10">10 Dec 2026</time></div>
+        <h3>LitePDF arrives on Android</h3>
+        <ul><li>Merge, Split, Compress and the PDF Builder, right on your phone</li><li>Open PDFs from WhatsApp, Gmail or Files with Open with LitePDF, or share photos and PDFs to it</li><li>Saves straight to Download/LitePDF, works offline, and is under 1 MB</li></ul>
+      </li>
+      <li class="tl-i pf-desktop" data-p="desktop">
+        <span class="tl-dot"></span>
+        <div class="tl-h"><span class="tl-pf">Desktop</span><a class="tl-v" href="https://github.com/razzuSharma/litepdf-releases/releases/tag/v0.5.0">0.5.0</a><span class="tl-new">Latest</span><time datetime="2026-12-09">9 Dec 2026</time></div>
+        <h3>A full PDF toolkit</h3>
+        <ul><li>New Home page and top navigation</li><li>Compress PDF with three quality levels</li><li>Advanced PDF Builder for images and PDFs</li><li>Page thumbnails with drag-to-reorder in Merge and Split, and Rename before saving</li></ul>
+      </li>
+      <li class="tl-i pf-desktop" data-p="desktop">
+        <span class="tl-dot"></span>
+        <div class="tl-h"><span class="tl-pf">Desktop</span><a class="tl-v" href="https://github.com/razzuSharma/litepdf-releases/releases/tag/v0.4.0">0.4.0</a><time datetime="2026-12-04">4 Dec 2026</time></div>
+        <h3>Organize pages</h3>
+        <ul><li>See every page, drag to reorder, rotate and rename (Tools button or Ctrl+M)</li><li>Add pages from other PDFs and save as one PDF or each page separately</li><li>Split into named parts, and the version number shows on the start screen</li></ul>
+      </li>
+      <li class="tl-i pf-desktop" data-p="desktop">
+        <span class="tl-dot"></span>
+        <div class="tl-h"><span class="tl-pf">Desktop</span><a class="tl-v" href="https://github.com/razzuSharma/litepdf-releases/releases/tag/v0.3.2">0.3.2</a><time datetime="2026-12-03">3 Dec 2026</time></div>
+        <h3>Polish</h3>
+        <ul><li>Shows &quot;Powered by Concore Technologies&quot;</li><li>LitePDF appears properly in Windows Default apps</li></ul>
+      </li>
+      <li class="tl-i pf-desktop" data-p="desktop">
+        <span class="tl-dot"></span>
+        <div class="tl-h"><span class="tl-pf">Desktop</span><a class="tl-v" href="https://github.com/razzuSharma/litepdf-releases/releases/tag/v0.3.1">0.3.1</a><time datetime="2026-12-03">3 Dec 2026</time></div>
+        <h3>Mac and Linux</h3>
+        <ul><li>Now available for macOS and Linux too</li><li>Printing uses the system print dialog on Mac and Linux</li></ul>
+      </li>
+      <li class="tl-i pf-desktop" data-p="desktop">
+        <span class="tl-dot"></span>
+        <div class="tl-h"><span class="tl-pf">Desktop</span><a class="tl-v" href="https://github.com/razzuSharma/litepdf-releases/releases/tag/v0.3.0">0.3.0</a><time datetime="2026-12-03">3 Dec 2026</time></div>
+        <h3>Bookmarks and saved notes</h3>
+        <ul><li>Bookmarks sidebar, two-page view and full screen</li><li>Highlights and notes can be saved into the PDF file (Ctrl+S)</li></ul>
+      </li>
+      <li class="tl-i pf-desktop" data-p="desktop">
+        <span class="tl-dot"></span>
+        <div class="tl-h"><span class="tl-pf">Desktop</span><a class="tl-v" href="https://github.com/razzuSharma/litepdf-releases/releases/tag/v0.2.0">0.2.0</a><time datetime="2026-12-03">3 Dec 2026</time></div>
+        <h3>Where it all started</h3>
+        <ul><li>The first public LitePDF: a fast, free PDF reader for Windows</li><li>Tabs, text search, page thumbnails, highlights and notes</li><li>Dark pages, rotate, print, recent files and automatic updates</li></ul>
+      </li>
+    </ol>
+    <p class="more"><a href="https://github.com/razzuSharma/litepdf-releases/releases">See every version on GitHub</a></p>
   </section>
 
   <footer>LitePDF is free. Powered by <b style="color:#ececef">Concore Technologies</b>.<br>Desktop app built with Tauri and PDF.js. <a href="https://github.com/razzuSharma/litepdf-releases/releases">Release notes</a></footer>
@@ -211,20 +296,15 @@
       var latest = list[0], v = latest.tag_name.replace(/^v/, "");
       document.querySelectorAll(".ver").forEach(function (el) { el.textContent = "Version " + v; el.hidden = false; });
       document.querySelectorAll("#win .btn, #mac .btn, #linux .btn").forEach(function (b) { b.title = "LitePDF " + v; });
-      var box = document.getElementById("releases"); box.innerHTML = "";
-      list.forEach(function (r, i) {
-        var d = new Date(r.published_at);
-        var el = document.createElement("div"); el.className = "rel";
-        var h = document.createElement("h3"); h.textContent = "Version " + r.tag_name.replace(/^v/, "");
-        if (i === 0) { var tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "Latest"; h.appendChild(tg); }
-        var tm = document.createElement("time"); tm.textContent = d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
-        var p = document.createElement("p"); p.textContent = (r.body || "").trim() || "Bug fixes and improvements.";
-        el.appendChild(h); el.appendChild(tm); el.appendChild(p); box.appendChild(el);
-      });
     })
-    .catch(function () {
-      document.getElementById("releases").innerHTML = '<p class="small" style="text-align:center">See the release notes on <a href="https://github.com/razzuSharma/litepdf-releases/releases">GitHub</a>.</p>';
-    });
+    .catch(function () {});
+
+  // Release timeline filter: All / Desktop / Android.
+  document.querySelector(".tl-f").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; var f = b.dataset.f;
+    document.querySelectorAll(".tl-f button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    document.querySelectorAll(".tl-i").forEach(function (li) { li.hidden = f !== "all" && li.dataset.p !== f; });
+  });
 </script>
 </body>
 </html>
